@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竹南交趾陶｜現代生活美學</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amber: '#b45309',
+                        terracotta: '#9a3412',
+                        oatmeal: '#fafaf9',
+                        darkbg: '#1c1917'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+        body {
+            background-color: theme('colors.oatmeal');
+            color: theme('colors.stone.800');
+            overflow-x: hidden;
+        }
+
+        /* 滾動動畫 */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(28, 25, 23, 0.4), rgba(28, 25, 23, 0.6)), url('https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .accent-line::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: theme('colors.terracotta');
+            margin: 1.5rem auto;
+        }
+
+        /* 會員彈窗動畫 */
+        #memberModal {
+            display: none;
+            backdrop-filter: blur(8px);
+            transition: opacity 0.3s ease;
+        }
+
+        #memberModal.active {
+            display: flex;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav id="navbar" class="fixed w-full z-50 bg-oatmeal/90 backdrop-blur-md border-b border-stone-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-bold tracking-widest text-terracotta font-serif cursor-pointer" onclick="window.scrollTo(0,0)">竹南交趾陶</div>
+            <div class="hidden md:flex space-x-10 font-medium text-stone-600 text-xs tracking-[0.2em]">
+                <a href="#intro" class="hover:text-terracotta transition uppercase">品牌核心</a>
+                <a href="#workshop" class="hover:text-terracotta transition uppercase">職人手作</a>
+                <a href="#gallery" class="hover:text-terracotta transition uppercase">作品選集</a>
+                <a href="javascript:void(0)" onclick="toggleMemberModal()" class="hover:text-terracotta transition uppercase flex items-center">
+                    <span class="mr-2">👤</span> 會員中心
+                </a>
+            </div>
+            <button class="bg-terracotta text-white px-6 py-2 rounded-full text-xs font-bold hover:bg-amber-800 transition tracking-widest">線上訂購</button>
+        </div>
+    </nav>
+
+    <!-- 【首頁：視覺巨幕】 -->
+    <header class="h-screen hero-bg flex items-center justify-center text-center px-6 relative">
+        <div class="max-w-4xl fade-up">
+            <p class="text-amber-400 tracking-[0.5em] text-xs md:text-sm font-bold mb-6">ESTABLISHED IN MIAOLI</p>
+            <h1 class="text-5xl md:text-8xl font-bold text-white mb-8 leading-tight font-serif">
+                傳承千年的<br><span class="text-amber-200 italic underline decoration-1 underline-offset-8">指尖藝術</span>
+            </h1>
+            <p class="text-lg md:text-xl text-stone-200 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                竹南交趾陶，將宮廟牆上的繁瑣敘事，化為現代居家空間裡的溫潤亮點。
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#gallery" class="bg-white text-terracotta px-10 py-4 rounded-full font-bold hover:bg-amber-50 transition shadow-xl tracking-widest text-sm">
+                    瀏覽選物
+                </a>
+                <button onclick="toggleMemberModal()" class="bg-transparent border border-white/50 text-white px-10 py-4 rounded-full font-bold hover:bg-white/10 transition tracking-widest text-sm">
+                    加入會員
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 【品牌核心】 -->
+    <section id="intro" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-24 fade-up">
+                <h2 class="text-3xl font-bold text-stone-800 font-serif mb-4 accent-line uppercase tracking-widest">工藝之魂</h2>
+                <p class="text-stone-500 max-w-2xl mx-auto italic">「每一道釉彩，都是火與土的偶遇。」</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div class="fade-up delay-100 p-8 border border-stone-100 rounded-3xl hover:bg-stone-50 transition">
+                    <div class="text-4xl mb-6">🏺</div>
+                    <h3 class="text-xl font-bold mb-4 font-serif">天然礦石釉</h3>
+                    <p class="text-stone-500 text-sm leading-loose">採用低溫寶石釉彩，經過數次窯燒呈現出如翡翠、琥珀般的剔透光澤，隨光影流轉色彩。</p>
+                </div>
+                <div class="fade-up delay-200 p-8 border border-stone-100 rounded-3xl hover:bg-stone-50 transition">
+                    <div class="text-4xl mb-6">✍️</div>
+                    <h3 class="text-xl font-bold mb-4 font-serif">純手工捏塑</h3>
+                    <p class="text-stone-500 text-sm leading-loose">從打底、成形到剔刻細節，全由職人親手操刀。拒絕機械式復刻，每一件作品都是孤品。</p>
+                </div>
+                <div class="fade-up delay-300 p-8 border border-stone-100 rounded-3xl hover:bg-stone-50 transition">
+                    <div class="text-4xl mb-6">🏠</div>
+                    <h3 class="text-xl font-bold mb-4 font-serif">當代生活感</h3>
+                    <p class="text-stone-500 text-sm leading-loose">不僅是收藏品，我們重新研發適合現代裝潢的色系與器型，讓傳統藝術無縫接軌現代生活。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 【職人手作】 -->
+    <section id="workshop" class="py-24 bg-oatmeal border-y border-stone-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 fade-up relative">
+                    <div class="aspect-[4/5] bg-stone-200 rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&q=80&w=800" alt="職人工作室" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 bg-white p-8 rounded-2xl shadow-xl hidden lg:block border border-stone-100">
+                        <p class="text-terracotta font-serif text-3xl font-bold mb-2">30+</p>
+                        <p class="text-stone-400 text-xs tracking-widest uppercase">載的窯火堅持</p>
+                    </div>
+                </div>
+                <div class="md:w-1/2 fade-up delay-200">
+                    <h2 class="text-4xl font-bold mb-6 font-serif text-stone-800">在指尖下復甦的歷史</h2>
+                    <p class="text-stone-600 leading-loose mb-8">
+                        交趾陶又稱「嘉義燒」，但在竹南，我們發展出了更細膩、更具現代設計感的風格。每一件作品從一塊濕潤的陶土開始，經過匠人的掌溫、指壓與雕琢，最後在烈火中完成脫胎換骨。
+                    </p>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center text-stone-700 font-medium">
+                            <span class="w-6 h-px bg-terracotta mr-4"></span> 精選在地優質陶土
+                        </li>
+                        <li class="flex items-center text-stone-700 font-medium">
+                            <span class="w-6 h-px bg-terracotta mr-4"></span> 獨家研發低溫鉛釉技術
+                        </li>
+                        <li class="flex items-center text-stone-700 font-medium">
+                            <span class="w-6 h-px bg-terracotta mr-4"></span> 獲選為地方特色文化代表
+                        </li>
+                    </ul>
+                    <button onclick="toggleMemberModal()" class="text-terracotta border-b-2 border-terracotta pb-2 font-bold hover:text-amber-700 transition">探索職人幕後故事 →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 【作品選集】 -->
+    <section id="gallery" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 fade-up">
+                <h2 class="text-3xl font-bold text-stone-800 font-serif mb-4 accent-line uppercase tracking-widest">作品選集</h2>
+                <p class="text-amber-700 font-medium text-xs tracking-[0.3em]">滑鼠懸停看製作瞬間</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- 作品 1 -->
+                <div class="product-card group cursor-pointer fade-up">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?auto=format&fit=crop&q=80&w=600" 
+                             data-craft="https://images.unsplash.com/photo-1525974367351-4608c024564c?auto=format&fit=crop&q=80&w=600"
+                             class="w-full h-full object-cover transition-all duration-700 product-img">
+                        <div class="absolute bottom-6 left-6 text-white z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <p class="text-[10px] tracking-widest mb-1">CRAFTING PROCESS</p>
+                            <p class="text-sm font-serif">職人捏塑中...</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-serif">吉祥獸迷你組</h3>
+                    <p class="text-stone-400 text-xs mb-4">適合辦公空間與書架擺飾</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-terracotta font-bold font-serif">NT$ 1,280</span>
+                        <span class="text-[10px] border border-stone-200 px-3 py-1 rounded-full text-stone-400">現貨限定</span>
+                    </div>
+                </div>
+
+                <!-- 作品 2 -->
+                <div class="product-card group cursor-pointer fade-up delay-200">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-6 shadow-sm group-hover:shadow-xl transition">
+                        <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&q=80&w=600" 
+                             data-craft="https://images.unsplash.com/photo-1620021305417-6950293db2ab?auto=format&fit=crop&q=80&w=600"
+                             class="w-full h-full object-cover transition-all duration-700 product-img">
+                        <div class="absolute bottom-6 left-6 text-white z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <p class="text-[10px] tracking-widest mb-1">CRAFTING PROCESS</p>
+                            <p class="text-sm font-serif">手工彩繪施釉...</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-serif">當代冰裂釉花器</h3>
+                    <p class="text-stone-400 text-xs mb-4">融入北歐風室內設計之選</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-terracotta font-bold font-serif">NT$ 5,600</span>
+                        <span class="text-[10px] border border-stone-200 px-3 py-1 rounded-full text-stone-400">訂製作品</span>
+                    </div>
+                </div>
+
+                <!-- 作品 3 -->
+                <div class="product-card group cursor-pointer fade-up delay-400">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1590432326573-02f5825bc5e2?auto=format&fit=crop&q=80&w=600" 
+                             data-craft="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=600"
+                             class="w-full h-full object-cover transition-all duration-700 product-img">
+                        <div class="absolute bottom-6 left-6 text-white z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <p class="text-[10px] tracking-widest mb-1">CRAFTING PROCESS</p>
+                            <p class="text-sm font-serif">高溫窯燒完成...</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-serif">麒麟雲紋鎮紙</h3>
+                    <p class="text-stone-400 text-xs mb-4">具備重量感與歷史深度的贈禮</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-terracotta font-bold font-serif">NT$ 3,200</span>
+                        <span class="text-[10px] border border-stone-200 px-3 py-1 rounded-full text-stone-400">現貨限定</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 【會員中心預約區】 -->
+    <section id="membership" class="py-24 bg-darkbg text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center fade-up">
+            <h2 class="text-3xl font-bold font-serif mb-6 tracking-widest">加入「職人俱樂部」</h2>
+            <p class="text-stone-400 mb-10 leading-loose">
+                註冊會員，優先獲得新作發表通知、職人體驗營名額，<br>以及針對空間規劃的專業藝術配置建議。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <input type="email" placeholder="輸入您的電子信箱" class="bg-white/10 border border-white/20 px-8 py-4 rounded-full w-full sm:w-80 text-sm focus:outline-none focus:border-amber-500 transition">
+                <button onclick="toggleMemberModal()" class="bg-terracotta hover:bg-amber-800 text-white px-10 py-4 rounded-full font-bold text-sm transition tracking-widest w-full sm:w-auto">
+                    立即加入
+                </button>
+            </div>
+            <p class="text-stone-600 text-[10px] mt-6 tracking-widest">已有帳號？ <a href="javascript:void(0)" onclick="toggleMemberModal()" class="text-stone-300 underline">按此登入</a></p>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="bg-oatmeal py-20 border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 text-stone-500 text-sm">
+            <div class="md:col-span-2">
+                <h4 class="text-terracotta font-bold text-xl font-serif mb-6 tracking-widest">竹南交趾陶</h4>
+                <p class="max-w-xs leading-loose">我們致力於傳統工藝的轉型，讓千年的技法不再只是神壇上的點綴，而是能為您的生活空間帶來驚喜的藝術。</p>
+            </div>
+            <div>
+                <h5 class="text-stone-800 font-bold mb-6">關於我們</h5>
+                <ul class="space-y-4">
+                    <li><a href="#" class="hover:text-terracotta transition">職人介紹</a></li>
+                    <li><a href="#" class="hover:text-terracotta transition">得獎記錄</a></li>
+                    <li><a href="#" class="hover:text-terracotta transition">聯絡資訊</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-stone-800 font-bold mb-6">顧客服務</h5>
+                <ul class="space-y-4">
+                    <li><a href="#" class="hover:text-terracotta transition">運送說明</a></li>
+                    <li><a href="#" class="hover:text-terracotta transition">訂製流程</a></li>
+                    <li><a href="javascript:void(0)" onclick="toggleMemberModal()" class="hover:text-terracotta transition">會員條款</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-16 mt-16 border-t border-stone-200 text-center">
+            <p class="text-[10px] opacity-50 tracking-widest">© 2024 ZHUNAN KO-CHI CRAFT. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- 【會員登入/註冊彈窗】 -->
+    <div id="memberModal" class="fixed inset-0 z-[100] bg-black/60 items-center justify-center p-6">
+        <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl relative">
+            <button onclick="toggleMemberModal()" class="absolute top-6 right-6 text-stone-400 hover:text-stone-800 text-2xl">✕</button>
+            <div class="p-10">
+                <h3 id="modalTitle" class="text-3xl font-bold font-serif mb-2 text-stone-800">會員登入</h3>
+                <p id="modalSub" class="text-stone-400 text-xs mb-8 tracking-widest uppercase">匠人之友專屬通道</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] font-bold text-stone-400 tracking-widest mb-2 uppercase">電子信箱</label>
+                        <input type="email" class="w-full bg-stone-50 border border-stone-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-stone-400 tracking-widest mb-2 uppercase">密碼</label>
+                        <input type="password" class="w-full bg-stone-50 border border-stone-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-terracotta">
+                    </div>
+                    <button class="w-full bg-darkbg text-white font-bold py-4 rounded-xl text-sm hover:bg-terracotta transition tracking-widest">立即進入</button>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-stone-100 text-center">
+                    <p class="text-xs text-stone-500">
+                        還不是會員？ 
+                        <a href="javascript:void(0)" onclick="switchModal()" id="switchBtn" class="text-terracotta font-bold underline ml-1">按此註冊</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 滾動導覽列變化
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('h-16', 'shadow-sm');
+                    navbar.classList.remove('h-20');
+                } else {
+                    navbar.classList.add('h-20');
+                    navbar.classList.remove('h-16', 'shadow-sm');
+                }
+            });
+
+            // 滾動動畫觸發
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+            // 產品圖懸停切換
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const img = card.querySelector('.product-img');
+                const originalSrc = img.src;
+                const craftSrc = img.getAttribute('data-craft');
+
+                card.addEventListener('mouseenter', () => {
+                    img.style.opacity = '0.4';
+                    setTimeout(() => {
+                        img.src = craftSrc;
+                        img.style.opacity = '1';
+                        img.classList.add('scale-110');
+                    }, 150);
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    img.style.opacity = '0.4';
+                    setTimeout(() => {
+                        img.src = originalSrc;
+                        img.style.opacity = '1';
+                        img.classList.remove('scale-110');
+                    }, 150);
+                });
+            });
+        });
+
+        // 會員彈窗功能
+        const modal = document.getElementById('memberModal');
+        let isLoginMode = true;
+
+        function toggleMemberModal() {
+            if (modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                setTimeout(() => { modal.style.display = 'none'; }, 300);
+            } else {
+                modal.style.display = 'flex';
+                setTimeout(() => { modal.classList.add('active'); }, 10);
+            }
+        }
+
+        function switchModal() {
+            const title = document.getElementById('modalTitle');
+            const sub = document.getElementById('modalSub');
+            const btn = document.getElementById('switchBtn');
+            
+            if (isLoginMode) {
+                title.innerText = "加入會員";
+                sub.innerText = "開啟您的陶藝探索之旅";
+                btn.innerText = "已有帳號？按此登入";
+                isLoginMode = false;
+            } else {
+                title.innerText = "會員登入";
+                sub.innerText = "匠人之友專屬通道";
+                btn.innerText = "按此註冊";
+                isLoginMode = true;
+            }
+        }
+
+        // 點擊彈窗外部關閉
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                toggleMemberModal();
+            }
+        }
+    </script>
+</body>
+</html>
